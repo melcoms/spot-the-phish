@@ -32,7 +32,7 @@ function write(ctx: CanvasRenderingContext2D, text: string, { y, font, color }: 
   ctx.fillText(text, x, y);
 }
 
-/** Woven waves, like the edge of a banknote. Each strand runs once around the page. */
+/** Woven waves along each side, like the edge of a banknote, with a tile on every corner. */
 function drawBorder(ctx: CanvasRenderingContext2D): void {
   const inset = 74;
   const strands = 5;
@@ -46,7 +46,7 @@ function drawBorder(ctx: CanvasRenderingContext2D): void {
   ];
   ctx.lineWidth = 2.2;
   for (const [x, y, length, turn] of sides) {
-    // A whole number of waves on each side, so that the corners meet.
+    // A whole number of waves, so that every side starts and ends alike.
     const waves = Math.round(length / wave);
     ctx.save();
     ctx.translate(x, y);
@@ -64,6 +64,24 @@ function drawBorder(ctx: CanvasRenderingContext2D): void {
     }
     ctx.restore();
   }
+  for (const [x, y] of sides) drawCorner(ctx, x, y);
+}
+
+/** A tile with a diamond in it, which covers the loose ends of the strands. */
+function drawCorner(ctx: CanvasRenderingContext2D, x: number, y: number): void {
+  const half = 27;
+  const diamond = 14;
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.fillStyle = COLORS.paper;
+  ctx.fillRect(-half, -half, 2 * half, 2 * half);
+  ctx.strokeStyle = COLORS.green;
+  ctx.lineWidth = 4;
+  ctx.strokeRect(-half, -half, 2 * half, 2 * half);
+  ctx.rotate(Math.PI / 4);
+  ctx.fillStyle = COLORS.coral;
+  ctx.fillRect(-diamond, -diamond, 2 * diamond, 2 * diamond);
+  ctx.restore();
 }
 
 /** A rosette with a fish hook in it. */
