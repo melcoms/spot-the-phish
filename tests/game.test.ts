@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { dayNumber, storyFor } from "../src/game/calendar.ts";
+import { Journey } from "../src/game/journey.ts";
 import { Round } from "../src/game/round.ts";
-import { shareText } from "../src/game/share.ts";
+import { shareDay } from "../src/game/share.ts";
 import type { Message } from "../src/story/message.ts";
 
 const common = {
@@ -27,8 +27,8 @@ test("proving a phish is worth more than guessing it", () => {
   assert.equal(round.best, 10);
   assert.equal(round.current, undefined);
   assert.equal(
-    shareText(3, round),
-    "Spot the Phish #3: 5/10\n🎣🟡🔴🟢🔴\nhttps://phish.melcom.dev/",
+    shareDay(3, round),
+    "Spot the Phish, day 3: 5/10\n🎣🟡🔴🟢🔴\nhttps://phish.melcom.dev/",
   );
 });
 
@@ -37,11 +37,23 @@ test("carries on where the player left off", () => {
   assert.equal(round.current, real);
 });
 
-test("a new day starts at midnight, and the story starts over when it runs out", () => {
-  assert.equal(dayNumber(new Date(2026, 11, 30, 23, 59)), 1);
-  assert.equal(dayNumber(new Date(2026, 11, 31, 0, 1)), 2);
-  assert.equal(dayNumber(new Date(2020, 0, 1)), 1);
-  const days = [[real], [phish]];
-  assert.equal(storyFor(2, days), days[1]);
-  assert.equal(storyFor(3, days), days[0]);
+test("days open one after another", () => {
+  const caught = { call: "phish", foundClue: true } as const;
+  const journey = new Journey([[phish], [phish], [phish]], [[caught]]);
+  assert.equal(journey.next, 1);
+  assert.deepEqual(
+    [0, 1, 2].map((i) => journey.isOpen(i)),
+    [true, true, false],
+  );
+  assert.equal(journey.isOver, false);
+});
+
+test("the story is over after its last day", () => {
+  const caught = { call: "phish", foundClue: true } as const;
+  const fooled = { call: "real", foundClue: false } as const;
+  const journey = new Journey([[phish], [phish, real]], [[caught], [fooled, fooled]]);
+  assert.equal(journey.isOver, true);
+  assert.equal(journey.isOpen(1), true);
+  assert.deepEqual([journey.score, journey.best, journey.messages], [4, 6, 3]);
+  assert.deepEqual(journey.phish, { caught: 1, total: 2 });
 });

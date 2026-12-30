@@ -1,25 +1,37 @@
-// Remembers today's answers, so that a reload doesn't start the day over. Kept in this browser only.
+// Remembers how far the player is. Kept in this browser only.
 import type { Result } from "./round.ts";
 
-const KEY = "progress";
+const KEY = "journey";
+/** Used at first, when there was only one day at a time. */
+const OLD_KEY = "progress";
 
-interface Progress {
-  number: number;
-  results: Result[];
+export interface Progress {
+  /** The answers for each day. */
+  results: Result[][];
+  /** For the certificate. */
+  name: string;
+  /** When the last day was finished, in ms since 1970. */
+  finishedOn?: number;
 }
 
-export function loadResults(number: number): Result[] {
+function read<T>(key: string): T | null {
   try {
-    const saved: Progress | null = JSON.parse(localStorage.getItem(KEY) ?? "null");
-    return saved?.number === number && Array.isArray(saved.results) ? saved.results : [];
+    return JSON.parse(localStorage.getItem(key) ?? "null");
   } catch {
-    return [];
+    return null;
   }
 }
 
-export function saveResults(number: number, results: Result[]): void {
+export function loadProgress(): Progress {
+  const saved = read<Progress>(KEY);
+  if (Array.isArray(saved?.results)) return { ...saved, name: saved.name ?? "" };
+  const old = read<{ results: Result[] }>(OLD_KEY);
+  return { results: Array.isArray(old?.results) ? [old.results] : [], name: "" };
+}
+
+export function saveProgress(progress: Progress): void {
   try {
-    localStorage.setItem(KEY, JSON.stringify({ number, results } satisfies Progress));
+    localStorage.setItem(KEY, JSON.stringify(progress));
   } catch {
     // It just won't be there after a reload.
   }

@@ -37,6 +37,10 @@ export class Round {
     return this.day[this.results.length];
   }
 
+  get isOver(): boolean {
+    return this.current === undefined;
+  }
+
   get score(): number {
     return this.played.reduce((sum, [message, result]) => sum + pointsFor(message, result), 0);
   }

@@ -1,7 +1,8 @@
-// The end of the day: the score, what happened to each message, and a way to share it.
+// The end of a day: the score, what happened to each message, and where to go next.
 import { isRight, type Round } from "../game/round.ts";
-import { shareText } from "../game/share.ts";
+import { shareDay } from "../game/share.ts";
 import { button, el } from "./dom.ts";
+import { shareText } from "./share.ts";
 
 /** From the best to the worst. The first one that the score reaches is shown. */
 const VERDICTS: [share: number, text: string][] = [
@@ -12,42 +13,43 @@ const VERDICTS: [share: number, text: string][] = [
   [0, "They'd have had a good day."],
 ];
 
-async function share(text: string, trigger: HTMLButtonElement): Promise<void> {
-  try {
-    if (navigator.share) return await navigator.share({ text });
-    await navigator.clipboard.writeText(text);
-    trigger.textContent = "Copied";
-  } catch (error) {
-    // Closing the share sheet isn't a problem.
-    if ((error as Error).name !== "AbortError") trigger.textContent = "Sharing didn't work here";
-  }
+interface Next {
+  label: string;
+  go(): void;
 }
 
-export function showSummary(stage: HTMLElement, number: number, round: Round): void {
+/** `isReplay` is for days that were finished before. Their first score is the one that counts. */
+export function showSummary(
+  stage: HTMLElement,
+  number: number,
+  round: Round,
+  isReplay: boolean,
+  next: Next,
+): void {
   const { score, best } = round;
   const verdict = VERDICTS.find(([least]) => score >= least * best)?.[1] ?? "";
   const rows = round.played.map(([message, result]) => {
+    const right = isRight(message, result);
     const row = el(
       "li",
       el("b", message.from),
       el("span", message.isPhish ? "Phish" : "Real"),
-      el("span.outcome", isRight(message, result) ? "Right" : "Wrong"),
+      el("span.outcome", right ? "Right" : "Wrong"),
     );
-    row.dataset.right = String(isRight(message, result));
+    row.dataset.right = String(right);
     return row;
   });
-  const shareButton = button("next", "Share", () => {
-    void share(shareText(number, round), shareButton);
-  });
+  const share = button("quiet", "Share this day", () => shareText(share, shareDay(number, round)));
   stage.replaceChildren(
     el(
       "section.summary",
       el("p.question", `Day ${number} is done`),
       el("p.score", String(score), el("small", ` / ${best}`)),
       el("p.verdict", verdict),
+      isReplay && el("p.note", "This was for practice. Your first score still counts."),
       el("ul.rows", ...rows),
-      shareButton,
-      el("p.note", "Five new messages arrive tomorrow."),
+      button("next", next.label, next.go),
+      share,
     ),
   );
 }

@@ -1,10 +1,12 @@
 # Spot the Phish
 
-A daily game about telling real messages from fake ones.
+A game about telling real messages from fake ones.
 
 **[phish.melcom.dev](https://phish.melcom.dev/)**
 
-You're Sam. You've just started at Tidewick Furniture, you bank with Fernquill, and your Nana makes too much soup. Every day five messages arrive, and some of them are after your money. For each one, you decide whether it's real. If it's a phish, you also have to show what gives it away.
+You're Sam. You've just started at Tidewick Furniture, you bank with Fernquill, and your Nana makes too much soup. Over ten days fifty messages arrive, and some of them are after your money. For each one, you decide whether it's real. If it's a phish, you also have to show what gives it away.
+
+You can play at your own pace, in one sitting or over a few weeks. Days open in order, because the story builds on what came before. At the end there's a certificate with your score, to save, share or print.
 
 ## Why a made-up world
 
@@ -36,8 +38,6 @@ clues: [
 
 Then add it to `src/story/days.ts`. The tests check that every clue can be tapped, that real messages come from addresses on the card, and that each day has both kinds. `npm run check-domains` looks up every domain in the game, to make sure nobody owns one.
 
-The story starts over when it runs out of days.
-
 ## Where things are
 
 | Path        | What's in it                                        |
@@ -46,7 +46,7 @@ The story starts over when it runs out of days.
 | `src/game`  | Rules, scoring and progress, without the page       |
 | `src/ui`    | Drawing messages, taking a turn, the end of the day |
 
-There's no server. The game runs in the browser, and today's answers never leave it.
+There's no server. The game runs in the browser, and the answers and the name on the certificate never leave it. That also means the certificate is only as honest as the person who shows it.
 
 ## Run it
 

@@ -6,7 +6,7 @@
     <title>Spot the Phish</title>
     <meta
       name="description"
-      content="A daily game. Five messages arrive, and some of them are after your money. Can you tell which?"
+      content="A game about telling real messages from fake ones. Ten days, fifty messages, and a certificate at the end."
     />
     <meta name="theme-color" content="#bfe8df" />
     <link rel="canonical" href="https://phish.melcom.dev/" />
@@ -16,27 +16,29 @@
     <meta property="og:title" content="Spot the Phish" />
     <meta
       property="og:description"
-      content="Five messages arrive. Some of them are after your money. Can you tell which?"
+      content="Fifty messages. Some of them are after your money. Can you tell which?"
     />
   </head>
   <body>
     <main>
-      <section id="intro">
+      <section id="home">
         <h1>Spot the <em>Phish</em></h1>
-        <p class="lead">Five messages arrive every day. Some of them are after your money.</p>
+        <p class="lead">Fifty messages. Some of them are after your money.</p>
         <p>
           You're <b>Sam</b>. You've just started at Tidewick Furniture, you bank with Fernquill, and
-          your Nana makes too much soup. Read what comes in, and decide: is it real, or is it a
-          phish?
+          your Nana makes too much soup. Read what comes in over ten days, and decide: is it real,
+          or is it a phish? There's a certificate at the end.
         </p>
         <button id="start" class="next" type="button">Open the inbox</button>
+        <ol id="days" aria-label="Days"></ol>
         <p class="note">Every company, person and address in this game is made up.</p>
       </section>
 
       <div id="game" hidden>
         <nav>
+          <button id="go-home" class="quiet" type="button">All days</button>
           <span id="where"></span>
-          <button id="open-people" class="quiet" type="button">People you know</button>
+          <button id="open-people" class="quiet" type="button">People</button>
         </nav>
         <div id="stage"></div>
       </div>
