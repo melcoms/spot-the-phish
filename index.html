@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Spot the Phish</title>
+    <meta
+      name="description"
+      content="A daily game. Five messages arrive, and some of them are after your money. Can you tell which?"
+    />
+    <meta name="theme-color" content="#bfe8df" />
+    <link rel="canonical" href="https://phish.melcom.dev/" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://phish.melcom.dev/" />
+    <meta property="og:title" content="Spot the Phish" />
+    <meta
+      property="og:description"
+      content="Five messages arrive. Some of them are after your money. Can you tell which?"
+    />
+  </head>
+  <body>
+    <main>
+      <section id="intro">
+        <h1>Spot the <em>Phish</em></h1>
+        <p class="lead">Five messages arrive every day. Some of them are after your money.</p>
+        <p>
+          You're <b>Sam</b>. You've just started at Tidewick Furniture, you bank with Fernquill, and
+          your Nana makes too much soup. Read what comes in, and decide: is it real, or is it a
+          phish?
+        </p>
+        <button id="start" class="next" type="button">Open the inbox</button>
+        <p class="note">Every company, person and address in this game is made up.</p>
+      </section>
+
+      <div id="game" hidden>
+        <nav>
+          <span id="where"></span>
+          <button id="open-people" class="quiet" type="button">People you know</button>
+        </nav>
+        <div id="stage"></div>
+      </div>
+    </main>
+
+    <dialog id="people" aria-labelledby="people-title">
+      <form method="dialog">
+        <h2 id="people-title">People you know</h2>
+        <button class="quiet">Close</button>
+      </form>
+      <p class="note">These are their real addresses. Anything else isn't them.</p>
+      <div id="people-list"></div>
+    </dialog>
+
+    <footer>
+      Made by <a href="https://melcomsmit.com/">Melcom Smit</a> ·
+      <a href="https://github.com/melcoms/spot-the-phish">Source on GitHub</a>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

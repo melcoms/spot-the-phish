@@ -1,0 +1,8 @@
+{
+  "name": "spot-the-phish",
+  "compatibility_date": "2026-12-01",
+  "routes": [{ "pattern": "phish.melcom.dev", "custom_domain": true }],
+  "workers_dev": false,
+  // Only files. The whole game runs in the browser.
+  "assets": { "directory": "./dist" },
+}
